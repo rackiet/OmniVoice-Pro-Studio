@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Precision architectural scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(113, 113, 122, 0.35) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.45);
+  border-radius: 9999px;
+}
+
+.dark *::-webkit-scrollbar-thumb {
+  background: rgba(82, 82, 91, 0.55);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.75);
+}
+
+/* Classic Braun / Hardware Studio Fader Sliders */
+input[type='range'].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].studio-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: #27272a;
+}
+
+html:not(.dark) input[type='range'].studio-slider::-webkit-slider-runnable-track {
+  background: #e4e4e7;
+}
+
+input[type='range'].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 14px;
+  width: 10px;
+  border-radius: 2px;
+  background: #f4f4f5;
+  border: 1px solid #52525b;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  margin-top: -5px;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+html:not(.dark) input[type='range'].studio-slider::-webkit-slider-thumb {
+  background: #18181b;
+  border: 1px solid #18181b;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+input[type='range'].studio-slider:hover::-webkit-slider-thumb {
+  border-color: #e59934;
+}
+
+input[type='range'].studio-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: #27272a;
+}
+
+html:not(.dark) input[type='range'].studio-slider::-moz-range-track {
+  background: #e4e4e7;
+}
+
+input[type='range'].studio-slider::-moz-range-thumb {
+  height: 14px;
+  width: 10px;
+  border-radius: 2px;
+  background: #f4f4f5;
+  border: 1px solid #52525b;
+}
+
+html:not(.dark) input[type='range'].studio-slider::-moz-range-thumb {
+  background: #18181b;
+  border: 1px solid #18181b;
+}

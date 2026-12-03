@@ -1,0 +1,60 @@
+OmniVoice Studio
+Version 1.0.0
+
+================================================================================
+OmniVoice Studio v1.0.0 — Web Workstation, Backend & Universal Launchers
+Copyright 2026 rackiet (https://github.com/rackiet)
+Licensed under the Apache License, Version 2.0
+================================================================================
+
+This distribution includes significant original software and architectural
+additions developed by rackiet (https://github.com/rackiet), including:
+
+  - Classic-Modern Pro Studio Web Workstation (`frontend/`, `omnivoice/web/static/`):
+    React + TypeScript + Vite + Tailwind CSS single-page studio interface with
+    Carbon Dark & Warm Paper Light themes, bilingual ID/EN auto-locale UI,
+    interactive 8-step spotlight Guided Tour (`StudioTour`), precision HiDPI dB
+    waveform monitor (`DualSonicVisualizer`), interactive tape-splice reference
+    audio trimmer (`WaveformTrimmer`), in-browser 24 kHz PCM microphone recorder,
+    and persistent master transport deck (`BottomPlayerDeck`).
+  - FastAPI + Real-Time SSE Studio Backend (`omnivoice/web/`):
+    Thread-safe GPU/CPU inference worker queue, live step-level Server-Sent
+    Events (`POST /api/generate/stream`, `POST /api/podcast/stream`), instant
+    mid-step cancellation (`GenerationCancelledError` & `step_callback`),
+    40 validated Studio Character Presets across 5 categories, multi-speaker
+    Podcast & Dialogue stitcher with per-turn loudness normalization and chapter
+    markers, persistent `.pt` Voice Clone Library (`voices/`), VRAM-safe
+    on-demand Whisper auto-transcription (`asr_manager.py`), `hasil/` history
+    archiver with A/B comparison & parameter remixing, and native multi-format
+    exporter (`WAV`, `MP3`, `FLAC`, `OGG`).
+  - Universal Multi-Device CLI & Cross-Platform Launchers (`omnivoice/cli/demo.py`,
+    `scripts/check_hardware.py`, `scripts/start_omnivoice.ps1`, `START.bat`,
+    `STOP.bat`, `start.sh`, `stop.sh`):
+    Automatic hardware & precision selection (`--dtype auto`: FP16 on NVIDIA
+    CUDA, AMD ROCm, Intel Arc XPU, and Apple Silicon MPS; FP32 on CPU) and
+    one-click Windows, Linux, and macOS startup scripts.
+
+================================================================================
+Core OmniVoice TTS Model & Inference Engine (v0.2.1)
+Copyright 2026 Xiaomi Corp. (authors: Han Zhu & Next-gen Kaldi team)
+Licensed under the Apache License, Version 2.0
+Upstream Repository: https://github.com/k2-fsa/OmniVoice
+================================================================================
+
+This product builds upon the OmniVoice omnilingual zero-shot diffusion
+text-to-speech model, tokenizer integration, training pipeline, and core Python
+inference library (`omnivoice/models/`, `omnivoice/training/`, `omnivoice/utils/`,
+`omnivoice/cli/infer.py`, `omnivoice/cli/infer_batch.py`) originally developed by
+Han Zhu and the Xiaomi AI Lab Next-gen Kaldi team.
+
+Modifications made to upstream files in accordance with Section 4(b) of the
+Apache License, Version 2.0:
+  - `omnivoice/models/omnivoice.py` & `omnivoice/__init__.py`: Added
+    `GenerationCancelledError` and optional `step_callback` progress hooks in
+    `OmniVoice.generate()`, `_generate_iterative()`, and `_generate_chunked()`.
+  - `omnivoice/cli/demo.py`: Added `--ui {studio,gradio}`, `--gradio`, and
+    `--dtype {auto,float16,bfloat16,float32}` CLI flags and Studio launcher
+    routing while preserving legacy Gradio compatibility.
+  - `pyproject.toml`: Updated package version to `1.0.0`, added Studio web
+    server dependencies (`fastapi`, `uvicorn`, `python-multipart`), and added
+    author attribution.
